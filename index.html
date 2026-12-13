@@ -59,8 +59,8 @@ header{padding:20px 0 8px}
 .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;border-radius:999px;padding:8px 13px;font-weight:600;font-size:.88rem;min-height:38px}
 .badge b{color:var(--accent2)}
 nav.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
-nav.tools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
-nav.tools button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+nav.tools a{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+nav.tools a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px}
 .panel[hidden]{display:none}
 .panel h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
@@ -267,6 +267,7 @@ footer a[aria-current="page"]{color:var(--accent);font-weight:700}
   <details><summary>Como calcular o custo e o preço de venda de um bolo caseiro?</summary><p>Some o custo proporcional de cada ingrediente (preço da embalagem dividido pela quantidade da embalagem, vezes a quantidade usada), adicione gás, embalagem e outros custos, divida pelo rendimento e aplique a margem de lucro desejada. A calculadora de custo do BambuReceita faz essa conta linha a linha.</p></details>
 </section>
 
+<!-- bambu:seo-tool -->
 <footer>
   <div class="wrap">
     <strong data-i18n="familyTitle">Família Bambu</strong>
@@ -441,9 +442,9 @@ function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=tx
 
 /* ---------- tabs ---------- */
 function buildNav(){var nav=$("toolNav");nav.innerHTML="";
-  PANELS.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=t().tools[i];
+  PANELS.forEach(function(p,i){var b=document.createElement("a");b.href="/receita/"+BAMBU_TOOL_SLUGS[p]+"/";b.textContent=t().tools[i];
     b.setAttribute("aria-selected",i===0?"true":"false");b.dataset.panel=p;
-    b.addEventListener("click",function(){showPanel(p);});nav.appendChild(b);});}
+    b.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();showPanel(p);bambuPushTool(p);});nav.appendChild(b);});}
 function showPanel(p){PANELS.forEach(function(x){$("panel-"+x).hidden=x!==p;});
   Array.prototype.forEach.call($("toolNav").children,function(b){b.setAttribute("aria-selected",b.dataset.panel===p?"true":"false");});}
 
@@ -658,7 +659,7 @@ function applyLang(l){lang=I18N[l]?l:"pt";
   timers.forEach(renderTimer);}
 Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){
   b.addEventListener("click",function(){applyLang(b.dataset.lang);
-    try{history.replaceState(null,"","?lang="+b.dataset.lang);}catch(e){}});});
+    try{history.replaceState(history.state,"","?lang="+b.dataset.lang);}catch(e){}});});
 
 /* ---------- events ---------- */
 ["ingSel","ingAmt","ingUnit"].forEach(function(id){$(id).addEventListener("input",calcIng);$(id).addEventListener("change",calcIng);});
@@ -685,10 +686,31 @@ $("costAdd").addEventListener("click",function(){costData.push({n:"",used:0,pack
 ["costOther","costYield","costMargin"].forEach(function(id){$(id).addEventListener("input",calcCost);});
 ["convAmt","convUnit"].forEach(function(id){$(id).addEventListener("input",calcConv);$(id).addEventListener("change",calcConv);});
 
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"medidas": "conversor-de-medidas-culinarias", "porcoes": "ajustar-porcoes-de-receita", "compras": "lista-de-compras", "timer": "timer-de-cozinha", "forno": "temperatura-do-forno", "substituicoes": "substituicoes-de-ingredientes", "custo": "custo-de-receita", "conversor": "conversor-peso-volume"};
+var BAMBU_SLUG_TOOLS={};Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/receita\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuSetTitle(id){var nome=t().tools[PANELS.indexOf(id)];if(nome)document.title=nome+" online grátis | BambuReceita";}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id];if(!slug)return;
+  if(location.pathname!==("/receita/"+slug+"/"))history.pushState({bambuTool:id},"","/receita/"+slug+"/"+location.search);
+  bambuSetTitle(id);
+}
+function bambuOpenTool(id){showPanel(id||"medidas");}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl();
+  bambuOpenTool(id);
+  if(id)bambuSetTitle(id);
+});
 /* ---------- init ---------- */
 (function(){var q=null;try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
   var nav=(navigator.language||"pt").slice(0,2).toLowerCase();
-  applyLang(q&&I18N[q]?q:(I18N[nav]?nav:"en"));})();
+  applyLang(q&&I18N[q]?q:(I18N[nav]?nav:"en"));
+  var bambuInitial=bambuToolFromUrl();if(bambuInitial){showPanel(bambuInitial);bambuSetTitle(bambuInitial);}})();
 </script>
 </body>
 </html>
