@@ -1,1 +1,1 @@
-# bambu-receita
+# BambuReceita

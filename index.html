@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Conversor de medidas culinárias grátis: xícara em ml, colher de sopa em gramas, farinha, açúcar e manteiga em gramas. Calculadora de porções para dobrar ou reduzir receita, lista de compras, timer de cozinha, temperatura do forno, substituições de ingredientes e custo de receita para quem vende bolo e doce. Sem login.">
+<meta name="keywords" content="conversor de medidas culinárias, xícara em ml, quantos ml tem uma xícara, colher de sopa em gramas, 1 xícara de farinha em gramas, calculadora de porções, dobrar receita, ajustar receita, lista de compras, timer de cozinha, temperatura do forno celsius fahrenheit, substituições de ingredientes, custo de receita, preço de venda bolo caseiro">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mariobignami.github.io/bambu-receita/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BambuReceita">
+<meta property="og:title" content="BambuReceita — Conversor de Medidas de Cozinha e Calculadora de Porções Grátis">
+<meta property="og:description" content="Xícara em ml, colher de sopa em gramas, ajuste de porções, lista de compras, timer, forno, substituições e custo de receita. Grátis e sem login.">
+<meta property="og:url" content="https://mariobignami.github.io/bambu-receita/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BambuReceita — Conversor de Medidas de Cozinha Grátis">
+<meta name="twitter:description" content="Medidas culinárias, porções, lista de compras, timer de cozinha e custo de receita, direto no navegador.">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"BambuReceita","url":"https://mariobignami.github.io/bambu-receita/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es"],"description":"Conversor de medidas culinárias (xícara, colher, ml e gramas por ingrediente), calculadora de porções, lista de compras, timer de cozinha, temperatura do forno, substituições de ingredientes e custo de receita. Grátis e sem login.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quantos ml tem uma xícara?","acceptedAnswer":{"@type":"Answer","text":"A xícara de chá padrão das receitas brasileiras tem 240 ml. A xícara americana (cup) tem 236,6 ml, praticamente o mesmo. O copo americano tem 190 ml e o copo de requeijão, 250 ml."}},
+{"@type":"Question","name":"Quantos gramas tem 1 xícara de farinha de trigo?","acceptedAnswer":{"@type":"Answer","text":"Cerca de 120 g, se a farinha for colocada na xícara com colher e nivelada, sem compactar. Uma colher de sopa de farinha tem uns 8 g."}},
+{"@type":"Question","name":"Quantos gramas tem uma colher de sopa de açúcar?","acceptedAnswer":{"@type":"Answer","text":"Cerca de 12 a 13 g de açúcar cristal ou refinado. Uma xícara de açúcar pesa em torno de 200 g."}},
+{"@type":"Question","name":"Como dobrar ou reduzir uma receita?","acceptedAnswer":{"@type":"Answer","text":"Multiplique cada ingrediente pelo mesmo fator: para dobrar, vezes 2; para fazer metade, vezes 0,5. Na calculadora de porções do BambuReceita, cole os ingredientes, informe as porções originais e as desejadas, e as quantidades são ajustadas automaticamente, incluindo frações como 1/2 xícara."}},
+{"@type":"Question","name":"Forno a 180 graus Celsius é quantos Fahrenheit?","acceptedAnswer":{"@type":"Answer","text":"180 °C equivalem a 356 °F, arredondado para 350 °F nos fornos americanos, e ao gás 4 nos fornos britânicos. É o famoso forno médio."}},
+{"@type":"Question","name":"Como calcular o custo e o preço de venda de um bolo caseiro?","acceptedAnswer":{"@type":"Answer","text":"Some o custo proporcional de cada ingrediente (preço da embalagem dividido pela quantidade da embalagem, vezes a quantidade usada), adicione gás, embalagem e outros custos, divida pelo rendimento e aplique a margem de lucro desejada. A calculadora de custo do BambuReceita faz essa conta linha a linha."}}
+]}]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1.5' y='1.5' width='45' height='45' rx='12' fill='%238a2b0d'/%3E%3Crect x='7' y='8' width='6' height='32' rx='3' fill='%237ee2a8'/%3E%3Crect x='7' y='18' width='6' height='2.4' fill='%238a2b0d'/%3E%3Crect x='7' y='29' width='6' height='2.4' fill='%238a2b0d'/%3E%3Cpath d='M20 30 a7 7 0 1 1 3-13 a8 8 0 0 1 12 0 a7 7 0 1 1 3 13 z' fill='%23fff7ed'/%3E%3Crect x='20' y='30' width='18' height='6' rx='2' fill='%23ffd8a8'/%3E%3C/svg%3E">
+<title>BambuReceita — Conversor de Medidas Culinárias, Xícara em ml e Calculadora de Porções Grátis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light dark;--bg:#fdf3ec;--surface:#fff;--surface2:#fbe7d9;--ink:#33160a;--muted:#7d5747;--line:#f0d5c2;--accent:#bc3f12;--accent-ink:#fff;--accent-soft:#fde9dc;--accent2:#2f9e44;--err:#c0392b;--ok:#1e7d32;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#1d110a;--surface:#2a1a10;--surface2:#38220f;--ink:#f7e8dc;--muted:#c4a08a;--line:#4a2e1a;--accent:#f0763a;--accent-ink:#2a1206;--accent-soft:#3d2110;--accent2:#69db7c;--err:#ff8787;--ok:#8ce99a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px}
+.head-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.logo svg{flex:none}
+.logo h1{font-size:1.55rem;margin:0;letter-spacing:-.02em}
+.logo h1 span{color:var(--accent)}
+.tagline{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.head-tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.langs button{border:0;background:transparent;color:var(--muted);padding:9px 13px;font:inherit;font-weight:600;cursor:pointer;min-height:38px}
+.langs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;border-radius:999px;padding:8px 13px;font-weight:600;font-size:.88rem;min-height:38px}
+.badge b{color:var(--accent2)}
+nav.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+nav.tools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+nav.tools button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
+.panel .sub{margin:0 0 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:block;font-weight:600;font-size:.9rem}
+label.f span{display:block;margin-bottom:5px;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+textarea{min-height:150px;resize:vertical;font-family:"IBM Plex Mono",monospace;font-size:.95rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.ghost{background:var(--accent-soft);color:var(--ink)}
+.btn.small{padding:8px 13px;min-height:38px;font-size:.9rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.result{margin-top:16px;background:var(--accent-soft);border-radius:12px;padding:16px}
+.result:empty{display:none}
+.big{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+ul.out{margin:0;padding-left:20px}
+ul.out li{margin:5px 0}
+.shop{padding-left:0;margin:0}
+.shop li{cursor:pointer;padding:7px 4px;border-radius:8px;list-style:none}
+.shop li.done{text-decoration:line-through;color:var(--muted)}
+.shop h4{margin:14px 0 4px;color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;min-height:38px}
+.timers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.timer{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.timer .tname{font-weight:700;overflow-wrap:anywhere}
+.timer .clock{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:600;margin:4px 0}
+.timer .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--accent2);width:100%}
+.timer.ringing{border-color:var(--err)}
+.timer.ringing .clock{color:var(--err)}
+.cost-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:end}
+.cost-row .rm{background:transparent;border:1px solid var(--line);color:var(--err);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:1.05rem}
+@media(max-width:640px){.cost-row{grid-template-columns:1fr 1fr}.cost-row .rm{grid-column:span 2}}
+.ad{margin:6px 0 22px;text-align:center;min-height:60px}
+.seo{max-width:820px;margin:0 auto;padding:4px 16px 34px;color:var(--muted)}
+.seo h2{color:var(--ink);font-size:1.3rem;margin:26px 0 8px}
+.seo h3{color:var(--ink);font-size:1.02rem;margin:18px 0 5px}
+.seo p{margin:0 0 10px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0;min-height:32px}
+details p{margin:8px 0 4px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.92rem}
+footer .fam{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0}
+footer a{color:var(--muted);text-decoration:none;padding:5px 0;display:inline-block}
+footer a:hover{color:var(--accent)}
+footer a[aria-current="page"]{color:var(--accent);font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="head-row">
+    <a class="logo" href="./" aria-label="BambuReceita">
+      <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#8a2b0d"/><rect x="7" y="8" width="6" height="32" rx="3" fill="#7ee2a8"/><rect x="7" y="18" width="6" height="2.4" fill="#8a2b0d"/><rect x="7" y="29" width="6" height="2.4" fill="#8a2b0d"/><path d="M20 30 a7 7 0 1 1 3-13 a8 8 0 0 1 12 0 a7 7 0 1 1 3 13 z" fill="#fff7ed"/><rect x="20" y="30" width="18" height="6" rx="2" fill="#ffd8a8"/></svg>
+      <span><h1>Bambu<span>Receita</span></h1><p class="tagline" data-i18n="tagline">Medidas, porções e custos de cozinha, grátis e sem login</p></span>
+    </a>
+    <div class="head-tools">
+      <a class="badge" href="https://mariobignami.github.io/"><b>●</b> <span data-i18n="family">Família Bambu</span></a>
+      <div class="langs" role="group" aria-label="Idioma / Language / Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="tools" id="toolNav" aria-label="Ferramentas"></nav>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="panel-medidas">
+    <h2 data-i18n="t1">Conversor de medidas de cozinha</h2>
+    <p class="sub" data-i18n="t1sub">Xícara, colher, ml e gramas por ingrediente: farinha, açúcar, manteiga e mais.</p>
+    <div class="grid">
+      <label class="f"><span data-i18n="ingredient">Ingrediente</span><select id="ingSel"></select></label>
+      <label class="f"><span data-i18n="amount">Quantidade</span><input id="ingAmt" type="text" inputmode="decimal" value="1"></label>
+      <label class="f"><span data-i18n="fromUnit">Unidade</span><select id="ingUnit"></select></label>
+    </div>
+    <div class="result" id="ingOut" aria-live="polite"></div>
+    <p class="note" data-i18n="t1note">Referência: 1 xícara de chá = 240 ml · 1 colher de sopa = 15 ml · 1 colher de chá = 5 ml · copo americano = 190 ml. Pesos são médias para ingrediente nivelado, sem compactar.</p>
+  </section>
+
+  <section class="panel" id="panel-porcoes" hidden>
+    <h2 data-i18n="t2">Ajustar receita por porções</h2>
+    <p class="sub" data-i18n="t2sub">Cole os ingredientes, um por linha, e multiplique as quantidades automaticamente.</p>
+    <label class="f"><span data-i18n="ingredients">Ingredientes</span>
+      <textarea id="scaleIn" data-i18n-ph="scalePh" placeholder="2 xícaras de farinha de trigo&#10;1/2 xícara de açúcar&#10;3 ovos&#10;200 ml de leite"></textarea></label>
+    <div class="grid" style="margin-top:12px">
+      <label class="f"><span data-i18n="origServ">Porções da receita original</span><input id="servFrom" type="number" min="0.1" step="any" value="4"></label>
+      <label class="f"><span data-i18n="newServ">Porções desejadas</span><input id="servTo" type="number" min="0.1" step="any" value="8"></label>
+    </div>
+    <div class="chips" id="factorChips">
+      <button type="button" data-f="0.5">½×</button><button type="button" data-f="2">2×</button>
+      <button type="button" data-f="3">3×</button><button type="button" data-f="4">4×</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="scaleBtn" type="button" data-i18n="adjust">Ajustar receita</button>
+      <button class="btn ghost" id="scaleCopy" type="button" data-i18n="copy">Copiar</button>
+      <button class="btn ghost" id="scaleToShop" type="button" data-i18n="toShop">Enviar para lista de compras</button>
+    </div>
+    <div class="result" id="scaleOut" aria-live="polite"></div>
+    <p class="note" data-i18n="t2note">Frações como 1/2 e 1 1/2 são reconhecidas. Temperaturas, minutos e tamanhos de forma (cm) não são multiplicados.</p>
+  </section>
+
+  <section class="panel" id="panel-compras" hidden>
+    <h2 data-i18n="t3">Lista de compras</h2>
+    <p class="sub" data-i18n="t3sub">Cole os ingredientes e gere a lista organizada por setor do mercado. Toque num item para riscar.</p>
+    <label class="f"><span data-i18n="ingredients">Ingredientes</span>
+      <textarea id="shopIn" data-i18n-ph="shopPh" placeholder="2 xícaras de farinha de trigo&#10;3 ovos&#10;200 ml de leite&#10;1 cebola"></textarea></label>
+    <div class="row">
+      <button class="btn" id="shopBtn" type="button" data-i18n="makeList">Gerar lista</button>
+      <button class="btn ghost" id="shopCopy" type="button" data-i18n="copy">Copiar</button>
+      <a class="btn ghost" id="shopWa" href="https://wa.me/?text=" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="result" id="shopOut" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="panel-timer" hidden>
+    <h2 data-i18n="t4">Timer de cozinha</h2>
+    <p class="sub" data-i18n="t4sub">Vários timers ao mesmo tempo, com som no final: forno, arroz, ovo, massa.</p>
+    <div class="chips" id="timerPresets"></div>
+    <div class="grid">
+      <label class="f"><span data-i18n="timerName">Nome</span><input id="timerName" type="text" data-i18n-ph="timerNamePh" placeholder="Bolo no forno"></label>
+      <label class="f"><span data-i18n="minutes">Minutos</span><input id="timerMin" type="number" min="0" step="any" value="10"></label>
+      <label class="f"><span data-i18n="seconds">Segundos</span><input id="timerSec" type="number" min="0" max="59" step="1" value="0"></label>
+    </div>
+    <div class="row"><button class="btn" id="timerAdd" type="button" data-i18n="startTimer">Iniciar timer</button></div>
+    <div class="timers" id="timers"></div>
+  </section>
+
+  <section class="panel" id="panel-forno" hidden>
+    <h2 data-i18n="t5">Temperatura do forno</h2>
+    <p class="sub" data-i18n="t5sub">Converta Celsius, Fahrenheit e gás (gas mark) e veja a tabela completa.</p>
+    <div class="grid">
+      <label class="f"><span>°C</span><input id="tempC" type="number" step="any" value="180"></label>
+      <label class="f"><span>°F</span><input id="tempF" type="number" step="any" value="356"></label>
+      <label class="f"><span data-i18n="gasMark">Gás (gas mark)</span><input id="tempG" type="number" step="0.5" min="0.5" max="10" value="4"></label>
+    </div>
+    <div class="result" id="tempOut" aria-live="polite"></div>
+    <div id="tempTable"></div>
+  </section>
+
+  <section class="panel" id="panel-substituicoes" hidden>
+    <h2 data-i18n="t6">Substituições de ingredientes</h2>
+    <p class="sub" data-i18n="t6sub">Faltou um ingrediente? Veja o que usar no lugar e em que proporção.</p>
+    <label class="f"><span data-i18n="missing">Ingrediente que faltou</span><select id="subSel"></select></label>
+    <div class="result" id="subOut" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="panel-custo" hidden>
+    <h2 data-i18n="t7">Custo de receita e preço de venda</h2>
+    <p class="sub" data-i18n="t7sub">Para quem vende bolo, doce e salgado: custo por ingrediente, custo total e preço sugerido.</p>
+    <div id="costRows"></div>
+    <div class="row"><button class="btn ghost small" id="costAdd" type="button" data-i18n="addIngredient">+ Adicionar ingrediente</button></div>
+    <div class="grid" style="margin-top:16px">
+      <label class="f"><span data-i18n="otherCosts">Outros custos (gás, embalagem) R$</span><input id="costOther" type="number" min="0" step="any" value="3"></label>
+      <label class="f"><span data-i18n="yield">Rendimento (unidades)</span><input id="costYield" type="number" min="1" step="any" value="12"></label>
+      <label class="f"><span data-i18n="margin">Margem de lucro %</span><input id="costMargin" type="number" min="0" step="any" value="100"></label>
+    </div>
+    <div class="result" id="costOut" aria-live="polite"></div>
+    <p class="note" data-i18n="t7note">Exemplo preenchido com valores ilustrativos: troque pelos preços que você paga. Quantidade usada e da embalagem devem estar na mesma unidade (g, ml ou unidade).</p>
+  </section>
+
+  <section class="panel" id="panel-conversor" hidden>
+    <h2 data-i18n="t8">Conversor de peso e volume</h2>
+    <p class="sub" data-i18n="t8sub">Gramas, quilos, onças, libras, ml, litros e fluid ounces.</p>
+    <div class="grid">
+      <label class="f"><span data-i18n="amount">Quantidade</span><input id="convAmt" type="text" inputmode="decimal" value="500"></label>
+      <label class="f"><span data-i18n="fromUnit">Unidade</span><select id="convUnit"></select></label>
+    </div>
+    <div class="result" id="convOut" aria-live="polite"></div>
+  </section>
+
+  <div class="ad" aria-hidden="true">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+  </div>
+</main>
+
+<section class="seo" id="seo">
+  <h2>Conversor de medidas culinárias: xícara em ml, colher em gramas</h2>
+  <p>Receita brasileira usa xícara de chá de <strong>240 ml</strong>, colher de sopa de <strong>15 ml</strong> e colher de chá de <strong>5 ml</strong>. O problema é que 1 xícara de farinha pesa cerca de 120 g, enquanto 1 xícara de açúcar pesa 200 g e 1 xícara de mel, 340 g. O conversor do BambuReceita usa o peso médio de cada ingrediente para transformar xícara e colher em gramas, e gramas de volta em xícara, sem precisar de balança para tudo nem de chute.</p>
+  <h3>Medidas caseiras mais usadas</h3>
+  <p>1 xícara de chá = 240 ml = 16 colheres de sopa · 1 copo americano = 190 ml · 1 copo de requeijão = 250 ml · 1 colher de sopa = 3 colheres de chá · 1 colher de sobremesa = 10 ml · 1 colher de café = 2,5 ml. Em peso: 1 colher de sopa de farinha ≈ 8 g, de açúcar ≈ 13 g, de manteiga ≈ 14 g e de cacau em pó ≈ 6 g.</p>
+  <h2>Calculadora de porções: dobrar ou reduzir receita</h2>
+  <p>Para fazer uma receita render o dobro ou a metade, o certo é multiplicar todos os ingredientes pelo mesmo fator. Cole a lista de ingredientes na calculadora de porções, informe quantas porções a receita original rende e quantas você quer, e as quantidades são recalculadas na hora, incluindo frações como 1/2 xícara e 1 1/2 colher. Depois é só enviar para a lista de compras e mandar no WhatsApp.</p>
+  <h2>Custo de receita para quem vende bolo e doce</h2>
+  <p>Quem vende bolo caseiro, brigadeiro ou salgado precisa saber o custo real de cada unidade. A calculadora de custo divide o preço da embalagem pela quantidade dela e multiplica pelo que a receita usa, soma gás e embalagem, divide pelo rendimento e aplica a sua margem para sugerir o preço de venda.</p>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Quantos ml tem uma xícara?</summary><p>A xícara de chá padrão das receitas brasileiras tem 240 ml. A xícara americana (cup) tem 236,6 ml, praticamente o mesmo. O copo americano tem 190 ml e o copo de requeijão, 250 ml.</p></details>
+  <details><summary>Quantos gramas tem 1 xícara de farinha de trigo?</summary><p>Cerca de 120 g, se a farinha for colocada na xícara com colher e nivelada, sem compactar. Uma colher de sopa de farinha tem uns 8 g.</p></details>
+  <details><summary>Quantos gramas tem uma colher de sopa de açúcar?</summary><p>Cerca de 12 a 13 g de açúcar cristal ou refinado. Uma xícara de açúcar pesa em torno de 200 g.</p></details>
+  <details><summary>Como dobrar ou reduzir uma receita?</summary><p>Multiplique cada ingrediente pelo mesmo fator: para dobrar, vezes 2; para fazer metade, vezes 0,5. Na calculadora de porções do BambuReceita, cole os ingredientes, informe as porções originais e as desejadas, e as quantidades são ajustadas automaticamente, incluindo frações como 1/2 xícara.</p></details>
+  <details><summary>Forno a 180 graus Celsius é quantos Fahrenheit?</summary><p>180 °C equivalem a 356 °F, arredondado para 350 °F nos fornos americanos, e ao gás 4 nos fornos britânicos. É o famoso forno médio.</p></details>
+  <details><summary>Como calcular o custo e o preço de venda de um bolo caseiro?</summary><p>Some o custo proporcional de cada ingrediente (preço da embalagem dividido pela quantidade da embalagem, vezes a quantidade usada), adicione gás, embalagem e outros custos, divida pelo rendimento e aplique a margem de lucro desejada. A calculadora de custo do BambuReceita faz essa conta linha a linha.</p></details>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong data-i18n="familyTitle">Família Bambu</strong>
+    <nav class="fam" aria-label="Família Bambu">
+      <a href="https://mariobignami.github.io/">Portal Bambu</a>
+      <a href="https://mariobignami.github.io/bambupdf/">BambuPDF</a>
+      <a href="https://mariobignami.github.io/bambu-video/">BambuVídeo</a>
+      <a href="https://mariobignami.github.io/bambu-audio/">BambuÁudio</a>
+      <a href="https://mariobignami.github.io/bambu-foto/">BambuFoto</a>
+      <a href="https://mariobignami.github.io/bambu-qr/">BambuQR</a>
+      <a href="https://mariobignami.github.io/bambu-curriculo/">BambuCurrículo</a>
+      <a href="https://mariobignami.github.io/bambu-calc/">BambuCalc</a>
+      <a href="https://mariobignami.github.io/bambu-dev/">BambuDev</a>
+      <a href="https://mariobignami.github.io/bambu-negocio/">BambuNegócio</a>
+      <a href="https://mariobignami.github.io/bambu-texto/">BambuTexto</a>
+      <a href="https://mariobignami.github.io/bambu-moeda/">BambuMoeda</a>
+      <a href="https://mariobignami.github.io/bambu-festa/">BambuFesta</a>
+      <a href="https://mariobignami.github.io/bambu-saude/">BambuSaúde</a>
+      <a href="https://mariobignami.github.io/bambu-meme/">BambuMeme</a>
+      <a href="https://mariobignami.github.io/bambu-estudo/">BambuEstudo</a>
+      <a href="https://mariobignami.github.io/bambu-casa/">BambuCasa</a>
+      <a href="https://mariobignami.github.io/bambu-receita/" aria-current="page">BambuReceita</a>
+      <a href="https://mariobignami.github.io/fipefacil/">FipeFácil</a>
+    </nav>
+    <p data-i18n="footerNote">Ferramentas gratuitas, sem login, direto no navegador. Faz parte da Família Bambu.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var I18N={
+pt:{tagline:"Medidas, porções e custos de cozinha, grátis e sem login",family:"Família Bambu",familyTitle:"Família Bambu",
+tools:["Medidas","Porções","Lista de compras","Timer","Forno","Substituições","Custo da receita","Peso e volume"],
+t1:"Conversor de medidas de cozinha",t1sub:"Xícara, colher, ml e gramas por ingrediente: farinha, açúcar, manteiga e mais.",
+ingredient:"Ingrediente",amount:"Quantidade",fromUnit:"Unidade",
+t1note:"Referência: 1 xícara de chá = 240 ml · 1 colher de sopa = 15 ml · 1 colher de chá = 5 ml · copo americano = 190 ml. Pesos são médias para ingrediente nivelado, sem compactar.",
+t2:"Ajustar receita por porções",t2sub:"Cole os ingredientes, um por linha, e multiplique as quantidades automaticamente.",
+ingredients:"Ingredientes",scalePh:"2 xícaras de farinha de trigo\n1/2 xícara de açúcar\n3 ovos\n200 ml de leite",
+origServ:"Porções da receita original",newServ:"Porções desejadas",adjust:"Ajustar receita",copy:"Copiar",toShop:"Enviar para lista de compras",
+t2note:"Frações como 1/2 e 1 1/2 são reconhecidas. Temperaturas, minutos e tamanhos de forma (cm) não são multiplicados.",
+t3:"Lista de compras",t3sub:"Cole os ingredientes e gere a lista organizada por setor do mercado. Toque num item para riscar.",
+shopPh:"2 xícaras de farinha de trigo\n3 ovos\n200 ml de leite\n1 cebola",makeList:"Gerar lista",
+t4:"Timer de cozinha",t4sub:"Vários timers ao mesmo tempo, com som no final: forno, arroz, ovo, massa.",
+timerName:"Nome",timerNamePh:"Bolo no forno",minutes:"Minutos",seconds:"Segundos",startTimer:"Iniciar timer",
+t5:"Temperatura do forno",t5sub:"Converta Celsius, Fahrenheit e gás (gas mark) e veja a tabela completa.",gasMark:"Gás (gas mark)",
+t6:"Substituições de ingredientes",t6sub:"Faltou um ingrediente? Veja o que usar no lugar e em que proporção.",missing:"Ingrediente que faltou",
+t7:"Custo de receita e preço de venda",t7sub:"Para quem vende bolo, doce e salgado: custo por ingrediente, custo total e preço sugerido.",
+addIngredient:"+ Adicionar ingrediente",otherCosts:"Outros custos (gás, embalagem) R$",yield:"Rendimento (unidades)",margin:"Margem de lucro %",
+t7note:"Exemplo preenchido com valores ilustrativos: troque pelos preços que você paga. Quantidade usada e da embalagem devem estar na mesma unidade (g, ml ou unidade).",
+t8:"Conversor de peso e volume",t8sub:"Gramas, quilos, onças, libras, ml, litros e fluid ounces.",
+footerNote:"Ferramentas gratuitas, sem login, direto no navegador. Faz parte da Família Bambu.",
+copied:"Copiado!",pasteFirst:"Cole os ingredientes primeiro.",factor:"Fator",servings:"porções",
+equiv:"Equivale a",pause:"Pausar",resume:"Continuar",remove:"Remover",done:"Pronto!",timerDone:"Timer pronto",
+ovenLow:"Forno baixo",ovenMedLow:"Forno médio-baixo",ovenMed:"Forno médio",ovenMedHigh:"Forno médio-alto",ovenHigh:"Forno alto",ovenVeryHigh:"Forno bem alto",
+costName:"Ingrediente",costUsed:"Qtd. usada",costPack:"Qtd. embalagem",costPrice:"Preço embalagem R$",costCol:"Custo",
+totalCost:"Custo total",costPerUnit:"Custo por unidade",sellPrice:"Preço de venda sugerido",profitPerUnit:"Lucro por unidade",
+cats:{produce:"Hortifruti",dairy:"Laticínios e ovos",meat:"Carnes",pantry:"Mercearia",other:"Outros"},
+presets:[["Ovo cozido",7],["Arroz",18],["Massa",10],["Bolo",35],["Pão de queijo",25],["Frango assado",50]],
+units:{cup:"xícara (240 ml)",tbsp:"colher de sopa (15 ml)",tsp:"colher de chá (5 ml)",dessert:"colher de sobremesa (10 ml)",glass:"copo americano (190 ml)",ml:"ml",l:"litro",g:"gramas (g)",kg:"quilos (kg)",oz:"onças (oz)"}},
+en:{tagline:"Kitchen measures, servings and recipe costs, free with no sign-up",family:"Bambu Family",familyTitle:"Bambu Family",
+tools:["Measures","Servings","Shopping list","Timer","Oven","Substitutions","Recipe cost","Weight & volume"],
+t1:"Kitchen measure converter",t1sub:"Cups, spoons, ml and grams per ingredient: flour, sugar, butter and more.",
+ingredient:"Ingredient",amount:"Amount",fromUnit:"Unit",
+t1note:"Reference: 1 cup = 240 ml · 1 tablespoon = 15 ml · 1 teaspoon = 5 ml · small glass = 190 ml. Weights are averages for levelled, unpacked ingredients.",
+t2:"Scale a recipe by servings",t2sub:"Paste the ingredients, one per line, and multiply the amounts automatically.",
+ingredients:"Ingredients",scalePh:"2 cups all-purpose flour\n1/2 cup sugar\n3 eggs\n200 ml milk",
+origServ:"Original servings",newServ:"Desired servings",adjust:"Scale recipe",copy:"Copy",toShop:"Send to shopping list",
+t2note:"Fractions like 1/2 and 1 1/2 are recognised. Temperatures, minutes and pan sizes (cm) are not multiplied.",
+t3:"Shopping list",t3sub:"Paste the ingredients and get a list organised by supermarket aisle. Tap an item to cross it off.",
+shopPh:"2 cups all-purpose flour\n3 eggs\n200 ml milk\n1 onion",makeList:"Build list",
+t4:"Kitchen timer",t4sub:"Several timers at once, with a sound at the end: oven, rice, eggs, pasta.",
+timerName:"Name",timerNamePh:"Cake in the oven",minutes:"Minutes",seconds:"Seconds",startTimer:"Start timer",
+t5:"Oven temperature",t5sub:"Convert Celsius, Fahrenheit and gas mark, with the full chart.",gasMark:"Gas mark",
+t6:"Ingredient substitutions",t6sub:"Missing an ingredient? See what to use instead and in what proportion.",missing:"Missing ingredient",
+t7:"Recipe cost and selling price",t7sub:"For home bakers who sell cakes and sweets: cost per ingredient, total cost and suggested price.",
+addIngredient:"+ Add ingredient",otherCosts:"Other costs (gas, packaging) $",yield:"Yield (units)",margin:"Profit margin %",
+t7note:"Prefilled example with illustrative values: replace them with the prices you pay. Used and package amounts must share the same unit (g, ml or units).",
+t8:"Weight and volume converter",t8sub:"Grams, kilos, ounces, pounds, ml, litres and fluid ounces.",
+footerNote:"Free tools, no sign-up, right in your browser. Part of the Bambu Family.",
+copied:"Copied!",pasteFirst:"Paste the ingredients first.",factor:"Factor",servings:"servings",
+equiv:"Equals",pause:"Pause",resume:"Resume",remove:"Remove",done:"Done!",timerDone:"Timer done",
+ovenLow:"Low oven",ovenMedLow:"Medium-low oven",ovenMed:"Medium oven",ovenMedHigh:"Medium-high oven",ovenHigh:"Hot oven",ovenVeryHigh:"Very hot oven",
+costName:"Ingredient",costUsed:"Amount used",costPack:"Package amount",costPrice:"Package price $",costCol:"Cost",
+totalCost:"Total cost",costPerUnit:"Cost per unit",sellPrice:"Suggested selling price",profitPerUnit:"Profit per unit",
+cats:{produce:"Produce",dairy:"Dairy & eggs",meat:"Meat",pantry:"Pantry",other:"Other"},
+presets:[["Boiled egg",7],["Rice",18],["Pasta",10],["Cake",35],["Cheese bread",25],["Roast chicken",50]],
+units:{cup:"cup (240 ml)",tbsp:"tablespoon (15 ml)",tsp:"teaspoon (5 ml)",dessert:"dessert spoon (10 ml)",glass:"small glass (190 ml)",ml:"ml",l:"litre",g:"grams (g)",kg:"kilos (kg)",oz:"ounces (oz)"}},
+es:{tagline:"Medidas, porciones y costos de cocina, gratis y sin registro",family:"Familia Bambu",familyTitle:"Familia Bambu",
+tools:["Medidas","Porciones","Lista de compras","Temporizador","Horno","Sustituciones","Costo de receta","Peso y volumen"],
+t1:"Conversor de medidas de cocina",t1sub:"Taza, cuchara, ml y gramos por ingrediente: harina, azúcar, mantequilla y más.",
+ingredient:"Ingrediente",amount:"Cantidad",fromUnit:"Unidad",
+t1note:"Referencia: 1 taza = 240 ml · 1 cucharada = 15 ml · 1 cucharadita = 5 ml · vaso pequeño = 190 ml. Los pesos son promedios para ingrediente nivelado, sin compactar.",
+t2:"Ajustar receta por porciones",t2sub:"Pega los ingredientes, uno por línea, y multiplica las cantidades automáticamente.",
+ingredients:"Ingredientes",scalePh:"2 tazas de harina de trigo\n1/2 taza de azúcar\n3 huevos\n200 ml de leche",
+origServ:"Porciones de la receta original",newServ:"Porciones deseadas",adjust:"Ajustar receta",copy:"Copiar",toShop:"Enviar a la lista de compras",
+t2note:"Se reconocen fracciones como 1/2 y 1 1/2. Temperaturas, minutos y tamaños de molde (cm) no se multiplican.",
+t3:"Lista de compras",t3sub:"Pega los ingredientes y genera la lista organizada por sector del mercado. Toca un artículo para tacharlo.",
+shopPh:"2 tazas de harina de trigo\n3 huevos\n200 ml de leche\n1 cebolla",makeList:"Generar lista",
+t4:"Temporizador de cocina",t4sub:"Varios temporizadores a la vez, con sonido al final: horno, arroz, huevo, pasta.",
+timerName:"Nombre",timerNamePh:"Pastel en el horno",minutes:"Minutos",seconds:"Segundos",startTimer:"Iniciar temporizador",
+t5:"Temperatura del horno",t5sub:"Convierte Celsius, Fahrenheit y gas (gas mark) y mira la tabla completa.",gasMark:"Gas (gas mark)",
+t6:"Sustituciones de ingredientes",t6sub:"¿Falta un ingrediente? Mira qué usar en su lugar y en qué proporción.",missing:"Ingrediente que falta",
+t7:"Costo de receta y precio de venta",t7sub:"Para quien vende pasteles y dulces: costo por ingrediente, costo total y precio sugerido.",
+addIngredient:"+ Agregar ingrediente",otherCosts:"Otros costos (gas, embalaje) $",yield:"Rendimiento (unidades)",margin:"Margen de ganancia %",
+t7note:"Ejemplo con valores ilustrativos: cámbialos por los precios que pagas. La cantidad usada y la del paquete deben estar en la misma unidad (g, ml o unidad).",
+t8:"Conversor de peso y volumen",t8sub:"Gramos, kilos, onzas, libras, ml, litros y onzas líquidas.",
+footerNote:"Herramientas gratuitas, sin registro, directo en el navegador. Parte de la Familia Bambu.",
+copied:"¡Copiado!",pasteFirst:"Pega los ingredientes primero.",factor:"Factor",servings:"porciones",
+equiv:"Equivale a",pause:"Pausar",resume:"Continuar",remove:"Quitar",done:"¡Listo!",timerDone:"Temporizador listo",
+ovenLow:"Horno bajo",ovenMedLow:"Horno medio-bajo",ovenMed:"Horno medio",ovenMedHigh:"Horno medio-alto",ovenHigh:"Horno alto",ovenVeryHigh:"Horno muy alto",
+costName:"Ingrediente",costUsed:"Cant. usada",costPack:"Cant. paquete",costPrice:"Precio paquete $",costCol:"Costo",
+totalCost:"Costo total",costPerUnit:"Costo por unidad",sellPrice:"Precio de venta sugerido",profitPerUnit:"Ganancia por unidad",
+cats:{produce:"Frutas y verduras",dairy:"Lácteos y huevos",meat:"Carnes",pantry:"Despensa",other:"Otros"},
+presets:[["Huevo cocido",7],["Arroz",18],["Pasta",10],["Pastel",35],["Pan de queso",25],["Pollo asado",50]],
+units:{cup:"taza (240 ml)",tbsp:"cucharada (15 ml)",tsp:"cucharadita (5 ml)",dessert:"cuchara de postre (10 ml)",glass:"vaso pequeño (190 ml)",ml:"ml",l:"litro",g:"gramos (g)",kg:"kilos (kg)",oz:"onzas (oz)"}}
+};
+/* grams per 240 ml cup */
+var INGREDIENTS=[
+{id:"flour",g:120,n:{pt:"Farinha de trigo",en:"All-purpose flour",es:"Harina de trigo"}},
+{id:"sugar",g:200,n:{pt:"Açúcar cristal/refinado",en:"Granulated sugar",es:"Azúcar cristal/refinada"}},
+{id:"brownSugar",g:220,n:{pt:"Açúcar mascavo",en:"Brown sugar",es:"Azúcar moreno"}},
+{id:"powderSugar",g:120,n:{pt:"Açúcar de confeiteiro",en:"Powdered sugar",es:"Azúcar glas"}},
+{id:"cocoa",g:100,n:{pt:"Cacau/chocolate em pó",en:"Cocoa powder",es:"Cacao en polvo"}},
+{id:"butter",g:227,n:{pt:"Manteiga",en:"Butter",es:"Mantequilla"}},
+{id:"oil",g:218,n:{pt:"Óleo",en:"Vegetable oil",es:"Aceite"}},
+{id:"milk",g:240,n:{pt:"Leite",en:"Milk",es:"Leche"}},
+{id:"water",g:240,n:{pt:"Água",en:"Water",es:"Agua"}},
+{id:"condensed",g:306,n:{pt:"Leite condensado",en:"Condensed milk",es:"Leche condensada"}},
+{id:"honey",g:340,n:{pt:"Mel",en:"Honey",es:"Miel"}},
+{id:"rice",g:185,n:{pt:"Arroz cru",en:"Uncooked rice",es:"Arroz crudo"}},
+{id:"oats",g:90,n:{pt:"Aveia em flocos",en:"Rolled oats",es:"Avena en copos"}},
+{id:"cornstarch",g:128,n:{pt:"Amido de milho (maisena)",en:"Cornstarch",es:"Almidón de maíz"}},
+{id:"cheese",g:100,n:{pt:"Queijo ralado",en:"Grated cheese",es:"Queso rallado"}},
+{id:"chocChips",g:170,n:{pt:"Gotas de chocolate",en:"Chocolate chips",es:"Chips de chocolate"}},
+{id:"breadcrumbs",g:108,n:{pt:"Farinha de rosca",en:"Breadcrumbs",es:"Pan rallado"}},
+{id:"cornmeal",g:140,n:{pt:"Fubá",en:"Cornmeal",es:"Harina de maíz (fubá)"}},
+{id:"salt",g:288,n:{pt:"Sal",en:"Salt",es:"Sal"}},
+{id:"yogurt",g:245,n:{pt:"Iogurte natural",en:"Plain yogurt",es:"Yogur natural"}}
+];
+var VOL={cup:240,tbsp:15,tsp:5,dessert:10,glass:190,ml:1,l:1000};
+var SUBS=[
+{n:{pt:"1 ovo",en:"1 egg",es:"1 huevo"},a:{pt:["1 colher de sopa de linhaça moída + 3 colheres de sopa de água (descansar 10 min)","1/4 de xícara de purê de banana ou maçã","3 colheres de sopa de aquafaba (água do cozimento do grão-de-bico)","1/4 de xícara de iogurte natural"],en:["1 tbsp ground flaxseed + 3 tbsp water (rest 10 min)","1/4 cup mashed banana or applesauce","3 tbsp aquafaba (chickpea cooking water)","1/4 cup plain yogurt"],es:["1 cucharada de linaza molida + 3 cucharadas de agua (reposar 10 min)","1/4 de taza de puré de banana o manzana","3 cucharadas de aquafaba (agua de cocción de garbanzos)","1/4 de taza de yogur natural"]}},
+{n:{pt:"Manteiga (1 xícara)",en:"Butter (1 cup)",es:"Mantequilla (1 taza)"},a:{pt:["3/4 de xícara de óleo","1 xícara de margarina culinária","1/2 xícara de óleo de coco + 1/2 xícara de purê de maçã (bolos)"],en:["3/4 cup vegetable oil","1 cup baking margarine","1/2 cup coconut oil + 1/2 cup applesauce (cakes)"],es:["3/4 de taza de aceite","1 taza de margarina culinaria","1/2 taza de aceite de coco + 1/2 taza de puré de manzana (pasteles)"]}},
+{n:{pt:"Leite (1 xícara)",en:"Milk (1 cup)",es:"Leche (1 taza)"},a:{pt:["1 xícara de leite vegetal (aveia, soja, amêndoa)","1/2 xícara de leite evaporado + 1/2 xícara de água","1 xícara de água + 2 colheres de sopa de leite em pó"],en:["1 cup plant milk (oat, soy, almond)","1/2 cup evaporated milk + 1/2 cup water","1 cup water + 2 tbsp milk powder"],es:["1 taza de leche vegetal (avena, soja, almendra)","1/2 taza de leche evaporada + 1/2 taza de agua","1 taza de agua + 2 cucharadas de leche en polvo"]}},
+{n:{pt:"Leite condensado (1 lata)",en:"Condensed milk (1 can)",es:"Leche condensada (1 lata)"},a:{pt:["1 xícara de leite em pó + 1/2 xícara de açúcar + 1/3 de xícara de água quente, batidos","1 xícara de leite de coco + 1/2 xícara de açúcar, reduzidos no fogo"],en:["1 cup milk powder + 1/2 cup sugar + 1/3 cup hot water, blended","1 cup coconut milk + 1/2 cup sugar, simmered down"],es:["1 taza de leche en polvo + 1/2 taza de azúcar + 1/3 de taza de agua caliente, licuados","1 taza de leche de coco + 1/2 taza de azúcar, reducidos al fuego"]}},
+{n:{pt:"Creme de leite (1 xícara)",en:"Heavy cream (1 cup)",es:"Crema de leche (1 taza)"},a:{pt:["3/4 de xícara de leite + 1/4 de xícara de manteiga derretida","1 xícara de iogurte grego (molhos, sem ferver)","1 xícara de leite de coco integral"],en:["3/4 cup milk + 1/4 cup melted butter","1 cup Greek yogurt (sauces, do not boil)","1 cup full-fat coconut milk"],es:["3/4 de taza de leche + 1/4 de taza de mantequilla derretida","1 taza de yogur griego (salsas, sin hervir)","1 taza de leche de coco integral"]}},
+{n:{pt:"Fermento em pó (1 colher de chá)",en:"Baking powder (1 tsp)",es:"Polvo de hornear (1 cucharadita)"},a:{pt:["1/4 de colher de chá de bicarbonato + 1/2 colher de chá de vinagre ou limão","1/4 de colher de chá de bicarbonato + 1/2 colher de chá de creme de tártaro"],en:["1/4 tsp baking soda + 1/2 tsp vinegar or lemon juice","1/4 tsp baking soda + 1/2 tsp cream of tartar"],es:["1/4 de cucharadita de bicarbonato + 1/2 cucharadita de vinagre o limón","1/4 de cucharadita de bicarbonato + 1/2 cucharadita de cremor tártaro"]}},
+{n:{pt:"Açúcar (1 xícara)",en:"Sugar (1 cup)",es:"Azúcar (1 taza)"},a:{pt:["3/4 de xícara de mel (reduza o líquido da receita em 1/4 de xícara)","1 xícara de açúcar mascavo ou demerara","1 xícara de adoçante culinário na proporção da embalagem"],en:["3/4 cup honey (reduce recipe liquid by 1/4 cup)","1 cup brown or demerara sugar","1 cup baking sweetener per package ratio"],es:["3/4 de taza de miel (reduce el líquido de la receta en 1/4 de taza)","1 taza de azúcar moreno o demerara","1 taza de edulcorante culinario según el paquete"]}},
+{n:{pt:"Farinha de trigo (1 xícara)",en:"All-purpose flour (1 cup)",es:"Harina de trigo (1 taza)"},a:{pt:["1 xícara de farinha de arroz + 1 colher de chá de goma xantana (sem glúten)","3/4 de xícara de farinha de aveia (bolos e cookies)","1 xícara de mistura de farinhas sem glúten pronta"],en:["1 cup rice flour + 1 tsp xanthan gum (gluten-free)","3/4 cup oat flour (cakes and cookies)","1 cup ready gluten-free flour blend"],es:["1 taza de harina de arroz + 1 cucharadita de goma xantana (sin gluten)","3/4 de taza de harina de avena (pasteles y galletas)","1 taza de mezcla de harinas sin gluten lista"]}},
+{n:{pt:"Chocolate em pó / cacau (1/4 de xícara)",en:"Cocoa powder (1/4 cup)",es:"Cacao en polvo (1/4 de taza)"},a:{pt:["40 g de chocolate meio amargo derretido (reduza a gordura em 1 colher de sopa)","1/4 de xícara de achocolatado (reduza o açúcar da receita pela metade)"],en:["40 g melted dark chocolate (reduce fat by 1 tbsp)","1/4 cup chocolate drink mix (halve the recipe sugar)"],es:["40 g de chocolate semiamargo derretido (reduce la grasa en 1 cucharada)","1/4 de taza de achocolatado (reduce el azúcar de la receta a la mitad)"]}},
+{n:{pt:"Limão (suco de 1 unidade)",en:"Lemon (juice of 1)",es:"Limón (jugo de 1 unidad)"},a:{pt:["3 colheres de sopa de vinagre branco ou de maçã","3 colheres de sopa de suco de laranja + raspas"],en:["3 tbsp white or apple cider vinegar","3 tbsp orange juice + zest"],es:["3 cucharadas de vinagre blanco o de manzana","3 cucharadas de jugo de naranja + ralladura"]}},
+{n:{pt:"Iogurte natural (1 xícara)",en:"Plain yogurt (1 cup)",es:"Yogur natural (1 taza)"},a:{pt:["1 xícara de creme de leite azedo (sour cream)","1 xícara de leite + 1 colher de sopa de limão, descansar 10 min (buttermilk caseiro)"],en:["1 cup sour cream","1 cup milk + 1 tbsp lemon juice, rest 10 min (homemade buttermilk)"],es:["1 taza de crema agria","1 taza de leche + 1 cucharada de limón, reposar 10 min (buttermilk casero)"]}},
+{n:{pt:"Amido de milho (1 colher de sopa)",en:"Cornstarch (1 tbsp)",es:"Almidón de maíz (1 cucharada)"},a:{pt:["2 colheres de sopa de farinha de trigo","1 colher de sopa de polvilho ou fécula de batata"],en:["2 tbsp all-purpose flour","1 tbsp tapioca or potato starch"],es:["2 cucharadas de harina de trigo","1 cucharada de fécula de papa o tapioca"]}}
+];
+
+var PANELS=["medidas","porcoes","compras","timer","forno","substituicoes","custo","conversor"];
+var lang="pt";
+function $(id){return document.getElementById(id);}
+function t(){return I18N[lang];}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2200);}
+function parseNum(s){if(s==null)return NaN;s=String(s).trim().replace(/\s+/g," ");
+  var m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/);if(m)return +m[1]+ +m[2]/+m[3];
+  m=s.match(/^(\d+)\/(\d+)$/);if(m)return +m[1]/+m[2];
+  return parseFloat(s.replace(",","."));}
+function fmt(n,dec){if(!isFinite(n))return"—";var d=dec==null?(Math.abs(n)>=100?0:Math.abs(n)>=10?1:2):dec;
+  var s=n.toFixed(d);if(s.indexOf(".")>-1)s=s.replace(/0+$/,"").replace(/\.$/,"");
+  return lang==="en"?s:s.replace(".",",");}
+function money(n){try{return n.toLocaleString(lang==="en"?"en-US":lang==="es"?"es-ES":"pt-BR",{style:"currency",currency:lang==="pt"?"BRL":"USD"});}catch(e){return fmt(n,2);}}
+function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t().copied);},function(){fallbackCopy(txt);});}else fallbackCopy(txt);}
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t().copied);}catch(e){}document.body.removeChild(ta);}
+
+/* ---------- tabs ---------- */
+function buildNav(){var nav=$("toolNav");nav.innerHTML="";
+  PANELS.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=t().tools[i];
+    b.setAttribute("aria-selected",i===0?"true":"false");b.dataset.panel=p;
+    b.addEventListener("click",function(){showPanel(p);});nav.appendChild(b);});}
+function showPanel(p){PANELS.forEach(function(x){$("panel-"+x).hidden=x!==p;});
+  Array.prototype.forEach.call($("toolNav").children,function(b){b.setAttribute("aria-selected",b.dataset.panel===p?"true":"false");});}
+
+/* ---------- 1 ingredient converter ---------- */
+function buildIng(){var sel=$("ingSel"),cur=sel.value;sel.innerHTML="";
+  INGREDIENTS.forEach(function(g){var o=document.createElement("option");o.value=g.id;o.textContent=g.n[lang];sel.appendChild(o);});
+  if(cur)sel.value=cur;
+  var u=$("ingUnit"),uc=u.value;u.innerHTML="";
+  ["cup","tbsp","tsp","dessert","glass","ml","l","g","kg","oz"].forEach(function(k){
+    var o=document.createElement("option");o.value=k;o.textContent=t().units[k];u.appendChild(o);});
+  if(uc)u.value=uc;calcIng();}
+function calcIng(){var ing=INGREDIENTS.filter(function(g){return g.id===$("ingSel").value;})[0]||INGREDIENTS[0];
+  var amt=parseNum($("ingAmt").value),unit=$("ingUnit").value,out=$("ingOut");
+  if(!isFinite(amt)||amt<0){out.innerHTML="";return;}
+  var ml,grams;
+  if(VOL[unit]!=null){ml=amt*VOL[unit];grams=ml/240*ing.g;}
+  else{grams=unit==="g"?amt:unit==="kg"?amt*1000:amt*28.3495;ml=grams/ing.g*240;}
+  var rows=[["cup",ml/240],["tbsp",ml/15],["tsp",ml/5],["glass",ml/190],["ml",ml],["l",ml/1000],["g",grams],["kg",grams/1000],["oz",grams/28.3495]];
+  var html='<div class="big">'+esc(fmt(amt))+" "+esc(t().units[unit].split(" (")[0])+" "+esc(ing.n[lang].toLowerCase())+" = "+esc(fmt(grams))+" g · "+esc(fmt(ml))+" ml</div><table>";
+  rows.forEach(function(r){html+="<tr><td>"+esc(t().units[r[0]])+'</td><td class="num">'+esc(fmt(r[1]))+"</td></tr>";});
+  out.innerHTML=html+"</table>";}
+
+/* ---------- 2 scaling ---------- */
+var FRAC={0.125:"⅛",0.25:"¼",0.333:"⅓",0.5:"½",0.667:"⅔",0.75:"¾"};
+function fmtQty(n){if(n===0)return"0";var whole=Math.floor(n),rest=n-whole;
+  var keys=[0.125,0.25,1/3,0.5,2/3,0.75];
+  for(var i=0;i<keys.length;i++){if(Math.abs(rest-keys[i])<0.02){
+    var f=FRAC[Math.round(keys[i]*1000)/1000]||FRAC[keys[i].toFixed(3)]||"";
+    if(!f){var map={"0.125":"⅛","0.25":"¼","0.333":"⅓","0.5":"½","0.667":"⅔","0.75":"¾"};f=map[keys[i].toFixed(3)]||"";}
+    return (whole>0?whole+" ":"")+f;}}
+  if(Math.abs(rest)<0.02)return String(whole);
+  if(Math.abs(rest-1)<0.02)return String(whole+1);
+  return fmt(Math.round(n*100)/100);}
+var UNI={"½":"1/2","¼":"1/4","¾":"3/4","⅓":"1/3","⅔":"2/3","⅛":"1/8"};
+function scaleLine(line,f){var s=line;
+  Object.keys(UNI).forEach(function(k){s=s.split(k).join(" "+UNI[k]+" ");});
+  return s.replace(/(\d+\s+\d+\/\d+|\d+\/\d+|\d+[.,]\d+|\d+)(\s*(?:°\s*[CFcf]|graus|grados|degrees|cm|mm|min(?:utos?|utes?)?|horas?|hours?|h\b|segundos?|seconds?))?/g,
+    function(m,num,suffix){if(suffix)return m;var v=parseNum(num);if(!isFinite(v))return m;return fmtQty(v*f);})
+    .replace(/\s+/g," ").trim();}
+var lastScaled="";
+function calcScale(factor){var lines=$("scaleIn").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  if(!lines.length){toast(t().pasteFirst);return;}
+  var f=factor;
+  if(f==null){var a=parseFloat($("servFrom").value),b=parseFloat($("servTo").value);
+    if(!(a>0&&b>0))return;f=b/a;}
+  var out=lines.map(function(l){return scaleLine(l,f);});
+  lastScaled=out.join("\n");
+  $("scaleOut").innerHTML="<p><strong>"+esc(t().factor)+": "+esc(fmtQty(f))+"×</strong></p><ul class=\"out\">"+
+    out.map(function(l){return"<li>"+esc(l)+"</li>";}).join("")+"</ul>";}
+
+/* ---------- 3 shopping list ---------- */
+var CATKEYS={
+produce:["cebola","alho","tomate","batata","cenoura","limão","limao","banana","maçã","maca","laranja","alface","cheiro","salsinha","cebolinha","pimentão","pimentao","abobrinha","mandioca","onion","garlic","tomato","potato","carrot","lemon","apple","orange","lettuce","pepper","cebolla","ajo","zanahoria","limón","manzana","naranja","lechuga"],
+dairy:["leite","queijo","manteiga","ovo","iogurte","creme de leite","requeijão","requeijao","milk","cheese","butter","egg","yogurt","cream","leche","queso","mantequilla","huevo","yogur","crema"],
+meat:["frango","carne","peixe","presunto","bacon","linguiça","linguica","camarão","camarao","chicken","beef","fish","ham","sausage","shrimp","pollo","pescado","jamón","jamon","salchicha"],
+pantry:["farinha","açúcar","acucar","arroz","feijão","feijao","óleo","oleo","azeite","sal","fermento","cacau","chocolate","macarrão","macarrao","aveia","mel","amido","flour","sugar","rice","beans","oil","salt","yeast","cocoa","pasta","oats","honey","harina","azúcar","azucar","arroz","frijol","aceite","levadura","avena","miel"]};
+var lastShop="";
+function buildShop(){var lines=$("shopIn").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  if(!lines.length){toast(t().pasteFirst);return;}
+  var groups={produce:[],dairy:[],meat:[],pantry:[],other:[]};
+  lines.forEach(function(l){var low=l.toLowerCase(),cat="other";
+    for(var k in CATKEYS){if(CATKEYS[k].some(function(w){return low.indexOf(w)>-1;})){cat=k;break;}}
+    groups[cat].push(l);});
+  var html='<div class="shop">',txt=[];
+  ["produce","dairy","meat","pantry","other"].forEach(function(k){if(!groups[k].length)return;
+    html+="<h4>"+esc(t().cats[k])+"</h4><ul class=\"shop\">";
+    txt.push(t().cats[k]+":");
+    groups[k].forEach(function(l){html+='<li tabindex="0">☐ '+esc(l)+"</li>";txt.push("- "+l);});
+    html+="</ul>";txt.push("");});
+  html+="</div>";lastShop=txt.join("\n").trim();
+  $("shopOut").innerHTML=html;
+  $("shopWa").href="https://wa.me/?text="+encodeURIComponent(lastShop);
+  Array.prototype.forEach.call($("shopOut").querySelectorAll("li"),function(li){
+    function toggle(){li.classList.toggle("done");
+      li.textContent=(li.classList.contains("done")?"☑ ":"☐ ")+li.textContent.slice(2);}
+    li.addEventListener("click",toggle);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});});}
+
+/* ---------- 4 timers ---------- */
+var timers=[],audioCtx=null;
+function beep(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  for(var i=0;i<3;i++){var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+    var start=audioCtx.currentTime+i*0.45;g.gain.setValueAtTime(0.001,start);
+    g.gain.exponentialRampToValueAtTime(0.35,start+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001,start+0.38);
+    o.start(start);o.stop(start+0.4);}}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);}
+function clockFmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+  function p(n){return(n<10?"0":"")+n;}
+  return h>0?h+":"+p(m)+":"+p(ss):p(m)+":"+p(ss);}
+function addTimer(name,seconds){if(!(seconds>0))return;
+  var tm={name:name||t().timerName,total:seconds,left:seconds,running:true,ringing:false,end:Date.now()+seconds*1000};
+  var el=document.createElement("div");el.className="timer";
+  el.innerHTML='<div class="tname"></div><div class="clock"></div><div class="bar"><i></i></div>'+
+    '<div class="row"><button class="btn ghost small" data-a="toggle"></button>'+
+    '<button class="btn ghost small" data-a="remove"></button></div>';
+  el.querySelector(".tname").textContent=tm.name;
+  tm.el=el;timers.push(tm);$("timers").appendChild(el);
+  el.querySelector('[data-a="toggle"]').addEventListener("click",function(){
+    if(tm.ringing){tm.ringing=false;tm.left=tm.total;el.classList.remove("ringing");}
+    else if(tm.running){tm.running=false;tm.left=Math.max(0,(tm.end-Date.now())/1000);}
+    else{tm.running=true;tm.end=Date.now()+tm.left*1000;}
+    renderTimer(tm);});
+  el.querySelector('[data-a="remove"]').addEventListener("click",function(){
+    timers=timers.filter(function(x){return x!==tm;});el.remove();});
+  renderTimer(tm);}
+function renderTimer(tm){var el=tm.el;if(!el)return;
+  el.querySelector(".clock").textContent=tm.ringing?t().done:clockFmt(tm.left);
+  el.querySelector(".bar i").style.width=(tm.total?Math.max(0,Math.min(100,tm.left/tm.total*100)):0)+"%";
+  el.querySelector('[data-a="toggle"]').textContent=tm.ringing?t().resume:(tm.running?t().pause:t().resume);
+  el.querySelector('[data-a="remove"]').textContent=t().remove;}
+setInterval(function(){var now=Date.now();
+  timers.forEach(function(tm){if(tm.running&&!tm.ringing){tm.left=(tm.end-now)/1000;
+    if(tm.left<=0){tm.left=0;tm.running=false;tm.ringing=true;tm.el.classList.add("ringing");
+      beep();toast(t().timerDone+": "+tm.name);}
+    renderTimer(tm);}});},250);
+function buildPresets(){var box=$("timerPresets");box.innerHTML="";
+  t().presets.forEach(function(p){var b=document.createElement("button");b.type="button";
+    b.textContent=p[0]+" · "+p[1]+" min";
+    b.addEventListener("click",function(){addTimer(p[0],p[1]*60);});box.appendChild(b);});}
+
+/* ---------- 5 oven ---------- */
+var GAS=[[0.5,120],[1,140],[2,150],[3,165],[4,180],[5,190],[6,200],[7,220],[8,230],[9,245],[10,260]];
+function gasFromC(c){var best=GAS[0];GAS.forEach(function(g){if(Math.abs(g[1]-c)<Math.abs(best[1]-c))best=g;});return best[0];}
+function cFromGas(g){var best=GAS[0];GAS.forEach(function(x){if(Math.abs(x[0]-g)<Math.abs(best[0]-g))best=x;});return best[1];}
+function ovenLabel(c){return c<150?t().ovenLow:c<170?t().ovenMedLow:c<190?t().ovenMed:c<210?t().ovenMedHigh:c<240?t().ovenHigh:t().ovenVeryHigh;}
+function showTemp(c){var f=c*9/5+32;
+  $("tempOut").innerHTML='<div class="big">'+esc(fmt(c,0))+" °C = "+esc(fmt(f,0))+" °F · "+esc(t().gasMark)+" "+esc(fmt(gasFromC(c)))+"</div><p>"+esc(ovenLabel(c))+"</p>";}
+function buildTempTable(){var rows=[100,120,140,150,160,170,180,190,200,210,220,230,240,250];
+  var html="<table><tr><th>°C</th><th>°F</th><th>"+esc(t().gasMark)+"</th><th></th></tr>";
+  rows.forEach(function(c){html+="<tr><td class=\"num\">"+c+'</td><td class="num">'+Math.round(c*9/5+32)+
+    '</td><td class="num">'+fmt(gasFromC(c))+"</td><td>"+esc(ovenLabel(c))+"</td></tr>";});
+  $("tempTable").innerHTML=html+"</table>";}
+
+/* ---------- 6 substitutions ---------- */
+function buildSubs(){var sel=$("subSel"),cur=sel.value;sel.innerHTML="";
+  SUBS.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.textContent=s.n[lang];sel.appendChild(o);});
+  if(cur!=="")sel.value=cur;showSub();}
+function showSub(){var s=SUBS[+$("subSel").value||0];
+  $("subOut").innerHTML="<p><strong>"+esc(s.n[lang])+" →</strong></p><ul class=\"out\">"+
+    s.a[lang].map(function(a){return"<li>"+esc(a)+"</li>";}).join("")+"</ul>";}
+
+/* ---------- 7 cost ---------- */
+var costData=[{n:"Farinha de trigo (g)",used:300,pack:1000,price:5.5},
+{n:"Açúcar (g)",used:200,pack:1000,price:4.5},
+{n:"Ovos (un)",used:3,pack:12,price:9},
+{n:"Manteiga (g)",used:100,pack:200,price:12},
+{n:"Leite (ml)",used:200,pack:1000,price:5}];
+function buildCost(){var box=$("costRows");box.innerHTML="";
+  costData.forEach(function(r,i){var d=document.createElement("div");d.className="cost-row";
+    d.innerHTML='<label class="f"><span>'+esc(t().costName)+'</span><input data-k="n" type="text"></label>'+
+    '<label class="f"><span>'+esc(t().costUsed)+'</span><input data-k="used" type="number" min="0" step="any"></label>'+
+    '<label class="f"><span>'+esc(t().costPack)+'</span><input data-k="pack" type="number" min="0" step="any"></label>'+
+    '<label class="f"><span>'+esc(t().costPrice)+'</span><input data-k="price" type="number" min="0" step="any"></label>'+
+    '<button type="button" class="rm" aria-label="'+esc(t().remove)+'">✕</button>';
+    Array.prototype.forEach.call(d.querySelectorAll("input"),function(inp){
+      inp.value=r[inp.dataset.k];
+      inp.addEventListener("input",function(){
+        costData[i][inp.dataset.k]=inp.dataset.k==="n"?inp.value:parseFloat(inp.value)||0;calcCost();});});
+    d.querySelector(".rm").addEventListener("click",function(){costData.splice(i,1);buildCost();});
+    box.appendChild(d);});
+  calcCost();}
+function calcCost(){var total=0,html="<table><tr><th>"+esc(t().costName)+'</th><th class="num">'+esc(t().costCol)+"</th></tr>";
+  costData.forEach(function(r){var c=r.pack>0?r.price/r.pack*r.used:0;total+=c;
+    html+="<tr><td>"+esc(r.n||"—")+'</td><td class="num">'+esc(money(c))+"</td></tr>";});
+  var other=parseFloat($("costOther").value)||0,yld=parseFloat($("costYield").value)||1,
+      margin=parseFloat($("costMargin").value)||0;
+  total+=other;var per=total/Math.max(yld,0.01),sell=per*(1+margin/100);
+  html+="</table>"+
+   '<p style="margin-top:12px">'+esc(t().totalCost)+": <strong>"+esc(money(total))+"</strong><br>"+
+   esc(t().costPerUnit)+": <strong>"+esc(money(per))+"</strong></p>"+
+   '<div class="big">'+esc(t().sellPrice)+": "+esc(money(sell))+"</div>"+
+   "<p>"+esc(t().profitPerUnit)+": "+esc(money(sell-per))+"</p>";
+  $("costOut").innerHTML=html;}
+
+/* ---------- 8 general converter ---------- */
+var CONV=[
+{k:"g",base:1,type:"w",n:{pt:"gramas (g)",en:"grams (g)",es:"gramos (g)"}},
+{k:"kg",base:1000,type:"w",n:{pt:"quilos (kg)",en:"kilos (kg)",es:"kilos (kg)"}},
+{k:"oz",base:28.3495,type:"w",n:{pt:"onças (oz)",en:"ounces (oz)",es:"onzas (oz)"}},
+{k:"lb",base:453.592,type:"w",n:{pt:"libras (lb)",en:"pounds (lb)",es:"libras (lb)"}},
+{k:"ml",base:1,type:"v",n:{pt:"mililitros (ml)",en:"millilitres (ml)",es:"mililitros (ml)"}},
+{k:"l",base:1000,type:"v",n:{pt:"litros (L)",en:"litres (L)",es:"litros (L)"}},
+{k:"floz",base:29.5735,type:"v",n:{pt:"fluid ounces (fl oz)",en:"fluid ounces (fl oz)",es:"onzas líquidas (fl oz)"}},
+{k:"cup",base:240,type:"v",n:{pt:"xícaras (240 ml)",en:"cups (240 ml)",es:"tazas (240 ml)"}},
+{k:"tbsp",base:15,type:"v",n:{pt:"colheres de sopa",en:"tablespoons",es:"cucharadas"}},
+{k:"tsp",base:5,type:"v",n:{pt:"colheres de chá",en:"teaspoons",es:"cucharaditas"}}];
+function buildConv(){var sel=$("convUnit"),cur=sel.value;sel.innerHTML="";
+  CONV.forEach(function(u){var o=document.createElement("option");o.value=u.k;o.textContent=u.n[lang];sel.appendChild(o);});
+  sel.value=cur||"g";calcConv();}
+function calcConv(){var amt=parseNum($("convAmt").value),u=CONV.filter(function(x){return x.k===$("convUnit").value;})[0];
+  if(!u||!isFinite(amt)){$("convOut").innerHTML="";return;}
+  var base=amt*u.base,html="<table>";
+  CONV.filter(function(x){return x.type===u.type;}).forEach(function(x){
+    html+="<tr><td>"+esc(x.n[lang])+'</td><td class="num">'+esc(fmt(base/x.base))+"</td></tr>";});
+  $("convOut").innerHTML=html+"</table>";}
+
+/* ---------- i18n ---------- */
+function applyLang(l){lang=I18N[l]?l:"pt";
+  document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    var v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v;});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){
+    var v=t()[el.dataset.i18nPh];if(typeof v==="string")el.placeholder=v;});
+  Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){
+    b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");});
+  var cur=PANELS.filter(function(p){return !$("panel-"+p).hidden;})[0]||"medidas";
+  buildNav();showPanel(cur);buildIng();buildPresets();buildTempTable();buildSubs();buildCost();buildConv();
+  showTemp(parseFloat($("tempC").value)||180);
+  timers.forEach(renderTimer);}
+Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){
+  b.addEventListener("click",function(){applyLang(b.dataset.lang);
+    try{history.replaceState(null,"","?lang="+b.dataset.lang);}catch(e){}});});
+
+/* ---------- events ---------- */
+["ingSel","ingAmt","ingUnit"].forEach(function(id){$(id).addEventListener("input",calcIng);$(id).addEventListener("change",calcIng);});
+$("scaleBtn").addEventListener("click",function(){calcScale(null);});
+Array.prototype.forEach.call($("factorChips").children,function(b){
+  b.addEventListener("click",function(){var f=parseFloat(b.dataset.f);
+    $("servTo").value=(parseFloat($("servFrom").value)||1)*f;calcScale(f);});});
+$("scaleCopy").addEventListener("click",function(){if(!lastScaled)calcScale(null);if(lastScaled)copyText(lastScaled);});
+$("scaleToShop").addEventListener("click",function(){if(!lastScaled)calcScale(null);
+  if(lastScaled){$("shopIn").value=lastScaled;showPanel("compras");buildShop();}});
+$("shopBtn").addEventListener("click",buildShop);
+$("shopCopy").addEventListener("click",function(){if(!lastShop)buildShop();if(lastShop)copyText(lastShop);});
+$("timerAdd").addEventListener("click",function(){
+  var s=(parseFloat($("timerMin").value)||0)*60+(parseFloat($("timerSec").value)||0);
+  addTimer($("timerName").value.trim(),s);});
+$("tempC").addEventListener("input",function(){var c=parseFloat(this.value);if(!isFinite(c))return;
+  $("tempF").value=Math.round(c*9/5+32);$("tempG").value=gasFromC(c);showTemp(c);});
+$("tempF").addEventListener("input",function(){var f=parseFloat(this.value);if(!isFinite(f))return;
+  var c=(f-32)*5/9;$("tempC").value=Math.round(c);$("tempG").value=gasFromC(c);showTemp(c);});
+$("tempG").addEventListener("input",function(){var g=parseFloat(this.value);if(!isFinite(g))return;
+  var c=cFromGas(g);$("tempC").value=c;$("tempF").value=Math.round(c*9/5+32);showTemp(c);});
+$("subSel").addEventListener("change",showSub);
+$("costAdd").addEventListener("click",function(){costData.push({n:"",used:0,pack:1000,price:0});buildCost();});
+["costOther","costYield","costMargin"].forEach(function(id){$(id).addEventListener("input",calcCost);});
+["convAmt","convUnit"].forEach(function(id){$(id).addEventListener("input",calcConv);$(id).addEventListener("change",calcConv);});
+
+/* ---------- init ---------- */
+(function(){var q=null;try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+  var nav=(navigator.language||"pt").slice(0,2).toLowerCase();
+  applyLang(q&&I18N[q]?q:(I18N[nav]?nav:"en"));})();
+</script>
+</body>
+</html>
